@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public Wi-Fi Security, Explained Simply</title>
+  <style>
+    :root {
+      --ink: #13201d;
+      --muted: #5f6f6a;
+      --line: #d8e1dc;
+      --page: #f7f8f4;
+      --panel: #ffffff;
+      --green: #0f766e;
+      --blue: #2563eb;
+      --red: #b42318;
+      --amber: #b45309;
+      --mint: #dff4ec;
+      --sky: #dbeafe;
+      --rose: #fee4e2;
+      --gold: #fef3c7;
+      --shadow: 0 18px 50px rgba(24, 43, 38, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(19, 32, 29, 0.08);
+      background: rgba(247, 248, 244, 0.88);
+      backdrop-filter: blur(16px);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 760;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--mint);
+      font-size: 18px;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .navlinks a {
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 68px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0 0 18px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 0 0 26px;
+      color: #42544f;
+      font-size: clamp(18px, 2.2vw, 23px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 720;
+      text-decoration: none;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .scene {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(219, 234, 254, 0.75), rgba(223, 244, 236, 0.6)),
+        repeating-linear-gradient(90deg, rgba(19, 32, 29, 0.04) 0 1px, transparent 1px 42px);
+      box-shadow: var(--shadow);
+    }
+
+    .wifi-ring {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 310px;
+      height: 310px;
+      border: 2px solid rgba(15, 118, 110, 0.28);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .wifi-ring:nth-child(2) {
+      width: 220px;
+      height: 220px;
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .wifi-ring:nth-child(3) {
+      width: 130px;
+      height: 130px;
+      border-color: rgba(180, 35, 24, 0.24);
+    }
+
+    .node {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 118px;
+      min-height: 84px;
+      padding: 10px;
+      border: 1px solid rgba(19, 32, 29, 0.14);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(19, 32, 29, 0.11);
+      font-weight: 760;
+      font-size: 14px;
+    }
+
+    .node small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-weight: 560;
+      font-size: 12px;
+    }
+
+    .router {
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      background: #111827;
+      color: #fff;
+    }
+
+    .laptop {
+      left: 24px;
+      top: 42px;
+      background: var(--mint);
+    }
+
+    .phone {
+      right: 22px;
+      top: 72px;
+      background: var(--sky);
+    }
+
+    .attacker {
+      right: 34px;
+      bottom: 34px;
+      background: var(--rose);
+    }
+
+    .cloud {
+      left: 36px;
+      bottom: 42px;
+      background: var(--gold);
+    }
+
+    .signal {
+      position: absolute;
+      height: 2px;
+      border-top: 2px dashed rgba(19, 32, 29, 0.36);
+      transform-origin: left center;
+    }
+
+    .s1 {
+      left: 132px;
+      top: 118px;
+      width: 230px;
+      transform: rotate(31deg);
+    }
+
+    .s2 {
+      right: 126px;
+      top: 150px;
+      width: 185px;
+      transform: rotate(145deg);
+    }
+
+    .s3 {
+      right: 130px;
+      bottom: 96px;
+      width: 174px;
+      border-color: rgba(180, 35, 24, 0.5);
+      transform: rotate(205deg);
+    }
+
+    .s4 {
+      left: 142px;
+      bottom: 103px;
+      width: 205px;
+      transform: rotate(325deg);
+    }
+
+    .caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 14px;
+      color: #40514c;
+      font-size: 13px;
+    }
+
+    section {
+      padding: 42px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(19, 32, 29, 0.06);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .card p {
+      margin: 0;
+      color: #4d605b;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      margin-bottom: 12px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: #10201c;
+      font-size: 12px;
+      font-weight: 780;
+    }
+
+    .tag.red {
+      background: var(--rose);
+    }
+
+    .tag.amber {
+      background: var(--gold);
+    }
+
+    .tag.blue {
+      background: var(--sky);
+    }
+
+    .tag.green {
+      background: var(--mint);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 18px;
+      min-height: 176px;
+    }
+
+    .step:before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .defense {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .shield {
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ffffff, #e7f7f1);
+      box-shadow: var(--shadow);
+    }
+
+    .shield-inner {
+      width: min(300px, 78vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 18px solid #0f766e;
+      border-radius: 42% 42% 48% 48%;
+      background: #fff;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(19, 32, 29, 0.08);
+    }
+
+    .shield-inner strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .shield-inner span {
+      display: block;
+      max-width: 190px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .check input {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--green);
+    }
+
+    .check strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .check span {
+      color: var(--muted);
+    }
+
+    .score {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-radius: 8px;
+      background: var(--mint);
+      font-weight: 760;
+    }
+
+    .myth-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 16px 18px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 780;
+    }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .deploy {
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-radius: 8px;
+      background: #fff;
+      padding: 20px;
+    }
+
+    .deploy code {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #1e3a8a;
+    }
+
+    footer {
+      padding: 32px 0 44px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .defense {
+        grid-template-columns: 1fr;
+      }
+
+      .scene {
+        min-height: 380px;
+      }
+
+      .grid,
+      .flow,
+      .myth-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .navlinks {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+
+      .scene {
+        min-height: 470px;
+      }
+
+      .node {
+        width: 104px;
+      }
+
+      .laptop {
+        left: 12px;
+        top: 24px;
+      }
+
+      .phone {
+        right: 12px;
+        top: 32px;
+      }
+
+      .cloud {
+        left: 12px;
+        bottom: 64px;
+      }
+
+      .attacker {
+        right: 12px;
+        bottom: 64px;
+      }
+
+      .caption {
+        bottom: 10px;
+      }
+
+      .signal {
+        opacity: 0.38;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Page navigation">
+      <div class="brand"><span class="mark" aria-hidden="true">W</span> Public Wi-Fi Security</div>
+      <div class="navlinks">
+        <a href="#goals">Attacker goals</a>
+        <a href="#defense">Defenses</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#deploy">Deploy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Public Wi-Fi is shared space. Treat it like a public room.</h1>
+          <p class="lead">Attackers usually do not need magic. They look for trust mistakes: fake networks, weak sites, exposed services, outdated devices, and rushed clicks.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#checklist">Secure my device</a>
+            <a class="btn secondary" href="#goals">See what attackers want</a>
+          </div>
+        </div>
+
+        <div class="scene" role="img" aria-label="Diagram showing a laptop, phone, router, cloud service, and attacker all sharing the same public Wi-Fi space.">
+          <div class="wifi-ring"></div>
+          <div class="wifi-ring"></div>
+          <div class="wifi-ring"></div>
+          <div class="signal s1"></div>
+          <div class="signal s2"></div>
+          <div class="signal s3"></div>
+          <div class="signal s4"></div>
+          <div class="node laptop">Your laptop<small>accounts, files, apps</small></div>
+          <div class="node phone">Your phone<small>messages, MFA, photos</small></div>
+          <div class="node router">Wi-Fi router<small>shared connection</small></div>
+          <div class="node attacker">Attacker<small>same local network</small></div>
+          <div class="node cloud">Internet services<small>banks, work, email</small></div>
+          <p class="caption">The risk is not simply "Wi-Fi is bad." The risk is sharing a network with unknown people while your device and accounts decide who to trust.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What attackers want from victims</h2>
+          <p>Most attacks try to turn a temporary connection into lasting access: your password, session, device, work account, or money.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="tag red">Account access</span>
+            <h3>Steal logins</h3>
+            <p>Passwords, session cookies, MFA prompts, email access, banking access, and work SSO are valuable because one account often unlocks many others.</p>
+          </article>
+          <article class="card">
+            <span class="tag amber">Traffic control</span>
+            <h3>Redirect you</h3>
+            <p>Fake captive portals, lookalike login pages, bad DNS, and certificate tricks are used to make you type secrets into the wrong place.</p>
+          </article>
+          <article class="card">
+            <span class="tag blue">Device access</span>
+            <h3>Find exposed services</h3>
+            <p>File sharing, remote desktop, SSH, dev servers, printers, and old software can reveal data or open a path into the device.</p>
+          </article>
+          <article class="card">
+            <span class="tag green">Data visibility</span>
+            <h3>Observe metadata</h3>
+            <p>Even with encryption, attackers may learn which services you contact, when you connect, and whether your device leaks names or local services.</p>
+          </article>
+          <article class="card">
+            <span class="tag red">Persistence</span>
+            <h3>Install something</h3>
+            <p>A malicious profile, fake update, browser extension, VPN app, or document can outlive the Wi-Fi session and keep access later.</p>
+          </article>
+          <article class="card">
+            <span class="tag amber">Money</span>
+            <h3>Monetize access</h3>
+            <p>Stolen accounts can be sold, used for fraud, used for ransomware, or used to reset access to more important accounts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The simple attack chain</h2>
+          <p>You do not need to memorize tools. Understand the pattern, and the defenses become obvious.</p>
+        </div>
+
+        <div class="flow">
+          <article class="step">
+            <h3>Get nearby</h3>
+            <p>The attacker joins the same Wi-Fi or creates a fake network name that looks trustworthy.</p>
+          </article>
+          <article class="step">
+            <h3>Watch trust decisions</h3>
+            <p>They look for weak sites, certificate warnings, exposed local services, and automatic connections.</p>
+          </article>
+          <article class="step">
+            <h3>Trick or abuse</h3>
+            <p>They try phishing, redirection, session theft, malicious downloads, or exploitation of outdated services.</p>
+          </article>
+          <article class="step">
+            <h3>Keep access</h3>
+            <p>They use stolen sessions, reset passwords, install software, or move into work and cloud accounts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="defense">
+      <div class="wrap defense">
+        <div class="shield" aria-label="Defense model">
+          <div class="shield-inner">
+            <div>
+              <strong>3 layers</strong>
+              <span>Network caution, device hardening, account protection</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2>How to defend simply</h2>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr;">
+            <article class="card">
+              <span class="tag green">Layer 1</span>
+              <h3>Trust fewer networks</h3>
+              <p>Confirm the real Wi-Fi name, disable auto-join for public networks, forget them after use, and prefer your phone hotspot for sensitive work.</p>
+            </article>
+            <article class="card">
+              <span class="tag blue">Layer 2</span>
+              <h3>Expose fewer services</h3>
+              <p>Turn on the firewall. Disable file sharing, remote login, screen sharing, public AirDrop, printer sharing, and local dev servers when traveling.</p>
+            </article>
+            <article class="card">
+              <span class="tag amber">Layer 3</span>
+              <h3>Make stolen passwords less useful</h3>
+              <p>Use a password manager, unique passwords, MFA, updated apps, HTTPS, and a reputable VPN when the network is unknown or sensitive.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Public Wi-Fi checklist</h2>
+          <p>Use this before connecting in airports, hotels, cafes, conferences, coworking spaces, or schools.</p>
+        </div>
+
+        <ul class="checklist">
+          <li class="check">
+            <input type="checkbox" id="c1">
+            <label for="c1"><strong>Confirm the network name.</strong><span>Ask staff or check official signage. Avoid names that merely look familiar.</span></label>
+          </li>
+          <li class="check">
+            <input type="checkbox" id="c2">
+            <label for="c2"><strong>Turn on your firewall.</strong><span>Block unexpected inbound connections from strangers on the same network.</span></label>
+          </li>
+          <li class="check">
+            <input type="checkbox" id="c3">
+            <label for="c3"><strong>Disable sharing.</strong><span>File sharing, screen sharing, remote login, printer sharing, and public discovery should be off.</span></label>
+          </li>
+          <li class="check">
+            <input type="checkbox" id="c4">
+            <label for="c4"><strong>Use HTTPS and respect warnings.</strong><span>Do not enter passwords on pages with certificate or browser security warnings.</span></label>
+          </li>
+          <li class="check">
+            <input type="checkbox" id="c5">
+            <label for="c5"><strong>Use MFA for important accounts.</strong><span>Email, banking, password manager, Apple/Google/Microsoft, and work accounts matter most.</span></label>
+          </li>
+          <li class="check">
+            <input type="checkbox" id="c6">
+            <label for="c6"><strong>Use a VPN for unknown networks.</strong><span>Especially when traveling, working, or using sites where privacy matters.</span></label>
+          </li>
+          <li class="check">
+            <input type="checkbox" id="c7">
+            <label for="c7"><strong>Forget the network when done.</strong><span>Prevent silent auto-join later when a fake network uses the same name.</span></label>
+          </li>
+        </ul>
+        <div class="score" id="score" aria-live="polite">0 of 7 protections checked.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Common misunderstandings</h2>
+          <p>These details are where people often overestimate or underestimate public Wi-Fi risk.</p>
+        </div>
+
+        <div class="myth-grid">
+          <details>
+            <summary>"If the Wi-Fi has a password, it is safe."</summary>
+            <p>A shared password does not mean everyone on the network is trustworthy. It mostly controls who can join, not what joined devices might try.</p>
+          </details>
+          <details>
+            <summary>"HTTPS solves everything."</summary>
+            <p>HTTPS protects page contents in transit, but it does not stop phishing, malicious downloads, exposed local services, or fake captive portals.</p>
+          </details>
+          <details>
+            <summary>"A VPN makes me invincible."</summary>
+            <p>A VPN helps protect traffic from the local network, but it cannot fix malware, weak passwords, phishing, outdated apps, or bad account security.</p>
+          </details>
+          <details>
+            <summary>"I am not important enough to target."</summary>
+            <p>Many attacks are opportunistic. Attackers often care less about who you are and more about whether your device or account is easy to use.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="deploy">
+      <div class="wrap">
+        <div class="deploy">
+          <h2>Deploy this page for free</h2>
+          <p>This is a single static file, so any free static host works. Upload <code>networking.html</code> as <code>index.html</code> to GitHub Pages, Cloudflare Pages, Netlify, Vercel, or Firebase Hosting.</p>
+          <p>For the simplest manual path: create a new GitHub repository, place this file at <code>index.html</code>, then enable GitHub Pages from the repository settings.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Public Wi-Fi security is about reducing trust. Keep the network untrusted, keep the device quiet, and keep accounts hard to steal.
+    </div>
+  </footer>
+
+  <script>
+    const checks = Array.from(document.querySelectorAll('.check input'));
+    const score = document.getElementById('score');
+
+    function updateScore() {
+      const done = checks.filter((item) => item.checked).length;
+      const total = checks.length;
+      const label = done === total
+        ? `${done} of ${total} protections checked. Ready for public Wi-Fi.`
+        : `${done} of ${total} protections checked.`;
+      score.textContent = label;
+    }
+
+    checks.forEach((item) => item.addEventListener('change', updateScore));
+    updateScore();
+  </script>
+</body>
+</html>

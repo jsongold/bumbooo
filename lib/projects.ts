@@ -23,9 +23,9 @@ export const profile = {
 
 export const projects: Project[] = [
   {
-    title: "SAP S/4HANA Migration",
-    description: "ECC to S/4HANA conversion project",
-    href: "https://example.com",
+    title: "Network Security Check",
+    description: "Simple public Wi-Fi safety guide",
+    href: "/network_security_check_doc.html",
     icon: Boxes,
   },
   {
