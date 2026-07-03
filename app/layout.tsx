@@ -6,7 +6,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
-  title: 'bumbo.oo — SAP Projects',
+  title: 'bumbooo — SAP Projects',
   description: 'A curated list of my SAP projects.',
   generator: 'v0.app',
   icons: {
