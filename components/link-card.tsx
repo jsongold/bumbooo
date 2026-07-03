@@ -1,15 +1,18 @@
 import { ArrowUpRight } from "lucide-react"
 import type { Project } from "@/lib/projects"
 
-export function LinkCard({ title, description, href }: Project) {
+export function LinkCard({ title, description, href, icon: Icon }: Project) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-4 transition-colors hover:border-foreground/30 hover:bg-accent"
+      className="group flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-4 transition-colors hover:border-foreground/30 hover:bg-accent"
     >
-      <div className="min-w-0">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+        <Icon className="size-5" />
+      </span>
+      <div className="min-w-0 flex-1">
         <p className="truncate font-medium text-card-foreground">{title}</p>
         <p className="truncate text-sm text-muted-foreground">{description}</p>
       </div>

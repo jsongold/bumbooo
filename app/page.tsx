@@ -1,13 +1,12 @@
 import { LinkCard } from "@/components/link-card"
+import { ProfileAvatar } from "@/components/profile-avatar"
 import { profile, projects } from "@/lib/projects"
 
 export default function Page() {
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-md flex-col items-center px-5 py-16">
       <header className="flex flex-col items-center text-center">
-        <div className="flex size-20 items-center justify-center rounded-full bg-primary text-2xl font-semibold text-primary-foreground">
-          {profile.handle.slice(0, 2)}
-        </div>
+        <ProfileAvatar />
         <h1 className="mt-5 text-xl font-semibold tracking-tight text-foreground">
           {profile.handle}
         </h1>
