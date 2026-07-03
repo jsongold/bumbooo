@@ -17,7 +17,7 @@ export type Project = {
 
 // Edit this list — swap in your real SAP project names and links.
 export const profile = {
-  handle: "bumbo.oo",
+  handle: "bumbooo",
   bio: "list your private projects",
 }
 
